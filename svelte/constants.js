@@ -91,6 +91,23 @@ export default {
   constrain: (number, min, max) => {
     return Math.min(Math.max(number, min), max);
   },
+  doFetchAsync: async (action, method, data) => {
+    if (data) {
+      data = JSON.stringify(data);
+    }
+    const res = await fetch(action, {
+      method: method,
+      body: data,
+    });
+    console.log(res, res.ok);
+    if (res.ok) {
+      const j = await res.json();
+      return j;
+    } else {
+      console.log(res, "res not ok");
+      throw null;
+    }
+  },
   doFetch: (action, method, data) => {
     if (data) {
       data = JSON.stringify(data);

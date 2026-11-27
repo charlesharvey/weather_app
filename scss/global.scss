@@ -592,6 +592,31 @@ section#seven_days {
     }
 }
 
+.button_group {
+    .button_with_input {
+        flex-grow: 0;
+    }
+}
+
+.button_with_input {
+    padding-left: 10px;
+    padding-right: 10px;
+
+    input {
+        border: 0;
+        appearance: none;
+        width: 100%;
+    }
+}
+
+.search_input {
+    background-image: url('../images/search.svg');
+    background-position: 3px 3px;
+    background-repeat: no-repeat;
+    background-size: 17px;
+    padding-left: 30px;
+}
+
 .alerts {
     margin: auto;
     display: flex;

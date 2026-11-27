@@ -13,17 +13,25 @@
   let click_player;
   let day_timer;
   let alerts;
+  let show_search = false;
+  let geolocation_address;
   const svg_height = 70;
 
   onMount(() => {
     const last_location = getLastLocation();
     chooseLocation(last_location);
+
+    show_search = is_localhost();
   });
 
   function chooseLocation(loc) {
     location = constants.locations[loc];
     localStorage.setItem(`weather_last_location`, loc);
     getWeatherData();
+  }
+
+  function is_localhost() {
+    return window.location.href.includes(`localhost`);
   }
 
   function getWeatherData() {
@@ -261,6 +269,36 @@
       oldy = y;
     });
     return txy;
+  }
+
+  async function searchWeather(event) {
+    if (show_search) {
+      if (event.key === "Enter") {
+        if (geolocation_address && geolocation_address !== "") {
+          try {
+            const data = await getLatLngFromAddress(geolocation_address);
+            console.log(data, data.ok);
+            const { lat, lng } = data;
+            location = { name: geolocation_address, lat: lat, lng: lng };
+            getWeatherData();
+          } catch {
+            alert("Bad address");
+          }
+        }
+      }
+    }
+  }
+
+  async function getLatLngFromAddress(adr) {
+    const action = `https://api.openweathermap.org/geo/1.0/direct?q=${adr}&limit=1&appid=${constants.api_key}`;
+    const geo_result = await constants.doFetchAsync(action, "GET", null);
+    console.log(geo_result);
+    if (geo_result.length > 0) {
+      const first = geo_result[0];
+      return { lat: first.lat, lng: first.lon };
+    } else {
+      throw null;
+    }
   }
 
   function getWeatherFromAPI() {
@@ -504,6 +542,17 @@
             class="button">{loc}</a
           >
         {/each}
+        {#if show_search}
+          <div class="button button_with_input">
+            <input
+              on:keypress={(e) => searchWeather(e)}
+              bind:value={geolocation_address}
+              class="search_input"
+              type="text"
+              placeholder="Search..."
+            />
+          </div>
+        {/if}
       </div>
     </section>
   {:else}
