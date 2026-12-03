@@ -20,8 +20,15 @@ export default {
     naivasha: { name: "naivasha", lat: -0.72029, lng: 36.42144 },
     masai: { name: "masai", lat: -1.2004, lng: 34.817 },
     watamu: { name: "watamu", lat: -3.3508, lng: 40.0138 },
+    port_louis: { name: "port_louis", lat: -20.1624, lng: 57.5028 },
   },
-  available_locations: ["woolwich", "malltraeth", "tisbury", "linlithgow"],
+  available_locations: [
+    "woolwich",
+    "malltraeth",
+    "tisbury",
+    "linlithgow",
+    "port_louis",
+  ],
   ANIMATED_ICONS: false,
   CACHE_LENGTH: 20 * 60 * 1000, // 20 minutes
   USE_CACHE: true,

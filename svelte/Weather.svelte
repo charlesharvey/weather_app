@@ -409,6 +409,9 @@
       }
     }
   }
+  function formatPlace(place_name) {
+    return place_name.split("_").join(" ");
+  }
 </script>
 
 <!-- <svelte:head><title>Hello</title></svelte:head> -->
@@ -539,7 +542,7 @@
             href="#location"
             on:click={() => chooseLocation(loc)}
             class:primary={loc == location.name}
-            class="button">{loc}</a
+            class="button">{formatPlace(loc)}</a
           >
         {/each}
         {#if show_search}
